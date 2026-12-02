@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aegis kernel driver.
+
+  Built with the WDK kernel-mode toolset. Open from a Developer Command Prompt
+  with the WDK installed:
+
+      msbuild driver\AegisDriver.vcxproj /p:Configuration=Release /p:Platform=x64
+
+  Test signing must be enabled on the build machine, and the resulting .sys must
+  be signed with a certificate the target trusts before it will load.
+-->
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6F0B1C55-9A61-4E7B-9C0D-2E4C8B7A1D33}</ProjectGuid>
+    <RootNamespace>AegisDriver</RootNamespace>
+    <MinimumVisualStudioVersion>$(MinimumVisualStudioVersion)</MinimumVisualStudioVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>WDM</DriverType>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <TargetName>Aegis</TargetName>
+    <OutDir>$(SolutionDir)build\driver\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\driver\obj\$(Configuration)\</IntDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <PreprocessorDefinitions>_KERNEL_MODE=1;POOL_NX_OPTIN=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ExceptionHandling>false</ExceptionHandling>
+      <EnablePREfast>true</EnablePREfast>
+      <SDLCheck>true</SDLCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>ntoskrnl.lib;BufferOverflowK.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <EntryPointSymbol>GsDriverEntry</EntryPointSymbol>
+      <SubSystem>Native</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="driver.c" />
+    <ClCompile Include="event.c" />
+    <ClCompile Include="handle_guard.c" />
+    <ClCompile Include="image_guard.c" />
+    <ClCompile Include="memory.c" />
+    <ClCompile Include="pattern.c" />
+    <ClCompile Include="process_guard.c" />
+    <ClCompile Include="protect.c" />
+    <ClCompile Include="scan.c" />
+    <ClCompile Include="sha256.c" />
+    <ClCompile Include="thread_guard.c" />
+    <ClCompile Include="util.c" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="aegis.h" />
+    <ClInclude Include="pattern.h" />
+    <ClInclude Include="sha256.h" />
+    <ClInclude Include="..\common\aegis_shared.h" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Inf Include="AegisDriver.inf" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WDKContentRoot)\build\WindowsKernelModeDriver.targets"
+          Condition="Exists('$(WDKContentRoot)\build\WindowsKernelModeDriver.targets')" />
+</Project>

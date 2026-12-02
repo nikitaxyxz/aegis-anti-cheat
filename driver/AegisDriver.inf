@@ -1,0 +1,58 @@
+; Aegis driver installation.
+;
+; Installs as a boot-start-adjacent demand driver. The service starts the channel
+; on first open; nothing else is required.
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = Aegis.cat
+DriverVer   = 03/01/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Aegis.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Aegis,NTamd64
+
+[Aegis.NTamd64]
+%DeviceName% = Aegis_Install, root\Aegis
+
+[Aegis_Install.NT]
+CopyFiles = Aegis_CopyFiles
+
+[Aegis_CopyFiles]
+Aegis.sys
+
+[Aegis_Install.NT.Services]
+AddService = AegisDrv, 0x00000002, Aegis_Service
+
+[Aegis_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\Aegis.sys
+LoadOrderGroup = Extended Base
+
+[Aegis_Install.NT.HW]
+AddReg = Aegis_AddReg
+
+[Aegis_AddReg]
+HKR,,,,"Aegis"
+HKR,"Parameters","GuardPolicy",0x00010001,0x0000003F
+
+[Strings]
+ProviderName     = "Aegis"
+ManufacturerName = "Aegis"
+DeviceName       = "Aegis Anti-Cheat Filter"
+ServiceName      = "AegisDrv"
+DiskName         = "Aegis Installation Media"
