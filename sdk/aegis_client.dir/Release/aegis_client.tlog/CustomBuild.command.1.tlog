@@ -1,0 +1,10 @@
+^C:\USERS\PAINY\DOWNLOADS\OJBS-OPENCODE\AEGIS\SDK\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/painy/Downloads/OJBS-OPENCODE/aegis -BC:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build --check-stamp-file C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/sdk/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

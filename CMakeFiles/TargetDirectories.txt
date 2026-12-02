@@ -1,0 +1,5 @@
+C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/CMakeFiles/ZERO_CHECK.dir
+C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/sdk/CMakeFiles/aegis_client.dir
+C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/service/CMakeFiles/aegis-service.dir
+C:/Users/painy/Downloads/OJBS-OPENCODE/aegis/build/tools/aegisctl/CMakeFiles/aegisctl.dir

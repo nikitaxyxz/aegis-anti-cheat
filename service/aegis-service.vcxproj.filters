@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\service\main.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\service\driver_link.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\service\policy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\service\pipe.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\service\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{DE3FEA46-858D-3A4A-A2BB-5492B137D045}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

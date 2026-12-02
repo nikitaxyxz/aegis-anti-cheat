@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\painy\Downloads\OJBS-OPENCODE\aegis\build\CMakeFiles\850af1d0607e6cc9adb6731fd3cca0b8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2D834574-E969-36F4-957F-2E31B827BC7A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
